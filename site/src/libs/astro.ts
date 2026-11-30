@@ -10,8 +10,7 @@ import { docsDirectory, getDocsFsPath, getDocsPublicFsPath, getDocsStaticFsPath,
 
 // A list of static file paths that will be aliased to a different path.
 const staticFileAliases = {
-  '/assets/img/favicons/apple-touch-icon.png': '/apple-touch-icon.png',
-  '/assets/img/favicons/favicon.ico': '/favicon.ico'
+  '/assets/img/favicons/apple-touch-icon.png': '/apple-touch-icon.png'
 }
 
 // A list of static scripts (relative to the `static` folder) that also get a minified `.min.js` copy.
