@@ -26,9 +26,6 @@ categories:
   - title: '🎨 CSS'
     labels:
       - 'css'
-  - title: '☕️ JavaScript'
-    labels:
-      - 'js'
   - title: '📖 Docs'
     labels:
       - 'docs'

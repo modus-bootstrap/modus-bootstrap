@@ -55,8 +55,7 @@ async function validateHTML() {
 
     // Find all HTML files
     const files = await globby([
-      '_site/**/*.html',
-      'js/tests/**/*.html'
+      '_site/**/*.html'
     ], {
       ignore: ['**/node_modules/**']
     })

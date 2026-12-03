@@ -8,7 +8,7 @@ guide: /customize/components
 
 Author a component's styles and markup — the non-JavaScript pieces. Bootstrap 6 components are built from a Sass map of CSS custom properties (the token map), a base class that emits those tokens, and modifier classes that override them.
 
-For interactive behavior, see the `bootstrap-component-js` skill. For palettes, theme colors, and color modes, see the `bootstrap-color-system` skill.
+Modus Bootstrap doesn’t ship JavaScript: interactive behavior comes from Bootstrap’s own JavaScript, which the docs load from jsDelivr. For palettes, theme colors, and color modes, see the `bootstrap-color-system` skill.
 
 ## Workflow
 
@@ -33,7 +33,7 @@ For interactive behavior, see the `bootstrap-component-js` skill. For palettes, 
     - **Variants and sizes** — model on `scss/buttons/_button.scss`.
 3. Check whether an existing component already covers the need. Extending one with a modifier is preferable to adding a near-duplicate.
 
-Never edit generated output in `dist/`, `js/dist/`, or `_site/`. Source lives in `scss/` and `js/src/`.
+Never edit generated output in `dist/` or `_site/`. Source lives in `scss/`.
 
 ---
 

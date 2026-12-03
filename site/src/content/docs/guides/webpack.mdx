@@ -14,28 +14,28 @@ We’re building a Webpack project with Modus Bootstrap from scratch, so there a
 
 1. **Create a project folder and set up npm.** We'll create the `my-project` folder and initialize npm with the `-y` argument to avoid it asking us all the interactive questions.
 
-   ```sh
-   mkdir my-project && cd my-project
-   npm init -y
-   ```
+    ```sh
+    mkdir my-project && cd my-project
+    npm init -y
+    ```
 
 2. **Install Webpack.** Next we need to install our Webpack development dependencies: `webpack` for the core of Webpack, `webpack-cli` so we can run Webpack commands from the terminal, and `webpack-dev-server` so we can run a local development server. Additionally, we'll install `html-webpack-plugin` to be able to store our `index.html` in `src` directory instead of the default `dist` one. We use `--save-dev` to signal that these dependencies are only for development use and not for production.
 
-   ```sh
-   npm i --save-dev webpack webpack-cli webpack-dev-server html-webpack-plugin
-   ```
+    ```sh
+    npm i --save-dev webpack webpack-cli webpack-dev-server html-webpack-plugin
+    ```
 
-3. **Install Modus Bootstrap.** Now we can install Modus Bootstrap. We'll also install Floating UI and Vanilla Calendar Pro since some of our components depend on them. If you don’t plan on using menus, popovers, or tooltips, you can omit Floating UI. If you don’t plan on using the datepicker, you can omit Vanilla Calendar Pro.
+3. **Install Modus Bootstrap.** Now we can install Modus Bootstrap. Modus Bootstrap ships CSS and Sass only, so we'll also install Bootstrap for its JavaScript plugins, plus Floating UI and Vanilla Calendar Pro since some of those plugins depend on them. If you don’t need any JavaScript, you can install `modus-bootstrap` on its own. If you don’t plan on using menus, popovers, or tooltips, you can omit Floating UI. If you don’t plan on using the datepicker, you can omit Vanilla Calendar Pro.
 
-   ```sh
-   npm i --save modus-bootstrap @floating-ui/dom vanilla-calendar-pro
-   ```
+    ```sh
+    npm i --save modus-bootstrap bootstrap @floating-ui/dom vanilla-calendar-pro
+    ```
 
 4. **Install additional dependencies.** In addition to Webpack and Modus Bootstrap, we need a few more dependencies to properly import and bundle Modus Bootstrap’s CSS and Bootstrap’s JS with Webpack. These include Sass, some loaders, and Autoprefixer.
 
-   ```sh
-   npm i --save-dev autoprefixer css-loader postcss-loader sass sass-loader style-loader
-   ```
+    ```sh
+    npm i --save-dev autoprefixer css-loader postcss-loader sass sass-loader style-loader
+    ```
 
 Now that we have all the necessary dependencies installed, we can get to work creating the project files and importing Modus Bootstrap.
 
@@ -71,72 +71,72 @@ With dependencies installed and our project folder ready for us to start coding,
 
 1. **Open `webpack.config.js` in your editor.** Since it’s blank, we'll need to add some boilerplate config to it so we can start our server. This part of the config tells Webpack where to look for our project’s JavaScript, where to output the compiled code to (`dist`), and how the development server should behave (pulling from the `dist` folder with hot reload).
 
-   ```js
-   'use strict'
+    ```js
+    'use strict'
 
-   const path = require('path')
-   const HtmlWebpackPlugin = require('html-webpack-plugin')
+    const path = require('path')
+    const HtmlWebpackPlugin = require('html-webpack-plugin')
 
-   module.exports = {
-     mode: 'development',
-     entry: './src/js/main.js',
-     output: {
-       filename: 'main.js',
-       path: path.resolve(__dirname, 'dist')
-     },
-     devServer: {
-       static: path.resolve(__dirname, 'dist'),
-       port: 8080,
-       hot: true
-     },
-     plugins: [
-       new HtmlWebpackPlugin({ template: './src/index.html' })
-     ]
-   }
-   ```
+    module.exports = {
+      mode: 'development',
+      entry: './src/js/main.js',
+      output: {
+        filename: 'main.js',
+        path: path.resolve(__dirname, 'dist')
+      },
+      devServer: {
+        static: path.resolve(__dirname, 'dist'),
+        port: 8080,
+        hot: true
+      },
+      plugins: [
+        new HtmlWebpackPlugin({ template: './src/index.html' })
+      ]
+    }
+    ```
 
 2. **Next we fill in our `src/index.html`.** This is the HTML page Webpack will load in the browser to utilize the bundled CSS and JS we'll add to it in later steps. Before we can do that, we have to give it something to render and include the `output` JS from the previous step.
 
-   ```html
-   <!doctype html>
-   <html lang="en">
-     <head>
-       <meta charset="utf-8">
-       <meta name="viewport" content="width=device-width">
-       <title>Modus Bootstrap w/ Webpack</title>
-     </head>
-     <body>
-       <div class="container py-4 px-3 mx-auto">
-         <h1>Hello, Modus Bootstrap and Webpack!</h1>
-         <button class="btn-solid theme-primary">Primary button</button>
-       </div>
-     </body>
-   </html>
-   ```
+    ```html
+    <!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width">
+        <title>Modus Bootstrap w/ Webpack</title>
+      </head>
+      <body>
+        <div class="container py-4 px-3 mx-auto">
+          <h1>Hello, Modus Bootstrap and Webpack!</h1>
+          <button class="btn-solid theme-primary">Primary button</button>
+        </div>
+      </body>
+    </html>
+    ```
 
-   We’re including a little bit of Modus Bootstrap styling here with the `div class="container"` and `<button>` so that we see when Modus Bootstrap’s CSS is loaded by Webpack.
+    We’re including a little bit of Modus Bootstrap styling here with the `div class="container"` and `<button>` so that we see when Modus Bootstrap’s CSS is loaded by Webpack.
 
 3. **Now we need an npm script to run Webpack.** Open `package.json` and add the `start` script shown below (you should already have the test script). We'll use this script to start our local Webpack dev server. You can also add a `build` script shown below to build your project.
 
-   ```json
-   {
-     // ...
-     "scripts": {
-       "start": "webpack serve",
-       "build": "webpack build --mode=production",
-       "test": "echo \"Error: no test specified\" && exit 1"
-     },
-     // ...
-   }
-   ```
+    ```json
+    {
+      // ...
+      "scripts": {
+        "start": "webpack serve",
+        "build": "webpack build --mode=production",
+        "test": "echo \"Error: no test specified\" && exit 1"
+      },
+      // ...
+    }
+    ```
 
 4. **And finally, we can start Webpack.** From the `my-project` folder in your terminal, run that newly added npm script:
 
-   ```sh
-   npm start
-   ```
+    ```sh
+    npm start
+    ```
 
-   <img class="img-fluid" src="/assets/img/guides/webpack-dev-server.png" alt="Webpack dev server running"/>
+    <img class="img-fluid" src="/assets/img/guides/webpack-dev-server.png" alt="Webpack dev server running"/>
 
 In the next and final section to this guide, we'll set up the Webpack loaders and import all of Modus Bootstrap’s CSS and Bootstrap’s JavaScript.
 
@@ -146,100 +146,100 @@ Importing Modus Bootstrap into Webpack requires the loaders we installed in the 
 
 1. **Set up the loaders in `webpack.config.js`.** Your configuration file is now complete and should match the snippet below. The only new part here is the `module` section.
 
-   ```js
-   'use strict'
+    ```js
+    'use strict'
 
-   const path = require('path')
-   const autoprefixer = require('autoprefixer')
-   const HtmlWebpackPlugin = require('html-webpack-plugin')
+    const path = require('path')
+    const autoprefixer = require('autoprefixer')
+    const HtmlWebpackPlugin = require('html-webpack-plugin')
 
-   module.exports = {
-     mode: 'development',
-     entry: './src/js/main.js',
-     output: {
-       filename: 'main.js',
-       path: path.resolve(__dirname, 'dist')
-     },
-     devServer: {
-       static: path.resolve(__dirname, 'dist'),
-       port: 8080,
-       hot: true
-     },
-     plugins: [
-       new HtmlWebpackPlugin({ template: './src/index.html' })
-     ],
-     module: {
-       rules: [
-         {
-           test: /\.(scss)$/,
-           use: [
-             {
-               // Adds CSS to the DOM by injecting a `<style>` tag
-               loader: 'style-loader'
-             },
-             {
-               // Interprets `@import` and `url()` like `import/require()` and will resolve them
-               loader: 'css-loader'
-             },
-             {
-               // Loader for webpack to process CSS with PostCSS
-               loader: 'postcss-loader',
-               options: {
-                 postcssOptions: {
-                   plugins: [
-                     autoprefixer
-                   ]
-                 }
-               }
-             },
-             {
-               // Loads a SASS/SCSS file and compiles it to CSS
-               loader: 'sass-loader'
-             }
-           ]
-         }
-       ]
-     }
-   }
-   ```
+    module.exports = {
+      mode: 'development',
+      entry: './src/js/main.js',
+      output: {
+        filename: 'main.js',
+        path: path.resolve(__dirname, 'dist')
+      },
+      devServer: {
+        static: path.resolve(__dirname, 'dist'),
+        port: 8080,
+        hot: true
+      },
+      plugins: [
+        new HtmlWebpackPlugin({ template: './src/index.html' })
+      ],
+      module: {
+        rules: [
+          {
+            test: /\.(scss)$/,
+            use: [
+              {
+                // Adds CSS to the DOM by injecting a `<style>` tag
+                loader: 'style-loader'
+              },
+              {
+                // Interprets `@import` and `url()` like `import/require()` and will resolve them
+                loader: 'css-loader'
+              },
+              {
+                // Loader for webpack to process CSS with PostCSS
+                loader: 'postcss-loader',
+                options: {
+                  postcssOptions: {
+                    plugins: [
+                      autoprefixer
+                    ]
+                  }
+                }
+              },
+              {
+                // Loads a SASS/SCSS file and compiles it to CSS
+                loader: 'sass-loader'
+              }
+            ]
+          }
+        ]
+      }
+    }
+    ```
 
-   Here’s a recap of why we need all these loaders. `style-loader` injects the CSS into a `<style>` element in the `<head>` of the HTML page, `css-loader` helps with using `@import` and `url()`, `postcss-loader` is required for Autoprefixer, and `sass-loader` allows us to use Sass.
+    Here’s a recap of why we need all these loaders. `style-loader` injects the CSS into a `<style>` element in the `<head>` of the HTML page, `css-loader` helps with using `@import` and `url()`, `postcss-loader` is required for Autoprefixer, and `sass-loader` allows us to use Sass.
 
 2. **Now, let’s import Modus Bootstrap’s CSS.** Add the following to `src/scss/styles.scss` to import all of Modus Bootstrap’s source Sass.
 
-   ```scss
-   // Import all of Modus Bootstrap’s CSS
-   @use "bootstrap/scss/bootstrap";
-   ```
+    ```scss
+    // Import all of Modus Bootstrap’s CSS
+    @use "bootstrap/scss/bootstrap";
+    ```
 
-   *You can also import our stylesheets individually if you want. [Read our Sass import docs]([[docsref:/customize/sass#importing]]) for details.*
+    *You can also import our stylesheets individually if you want. [Read our Sass import docs]([[docsref:/customize/sass#importing]]) for details.*
 
 3. **Next we load the CSS and import Bootstrap’s JavaScript.** Add the following to `src/js/main.js` to load the CSS and import all of Bootstrap’s JS. Floating UI and Vanilla Calendar Pro will be imported automatically through Bootstrap.
 
-   ```js
-   // Import our custom CSS
-   import '../scss/styles.scss'
+    ```js
+    // Import our custom CSS
+    import '../scss/styles.scss'
 
-   // Import all of Bootstrap’s JS
-   import * as bootstrap from 'bootstrap'
-   ```
+    // Import all of Bootstrap’s JS
+    import * as bootstrap from 'bootstrap'
+    ```
 
-   You can also import JavaScript plugins individually as needed to keep bundle sizes down:
+    You can also import JavaScript plugins individually as needed to keep bundle sizes down:
 
-   ```js
-   import Alert from 'bootstrap/js/dist/alert'
+    ```js
+    import Alert from 'bootstrap/js/dist/alert'
 
-   // or, specify which plugins you need:
-   import { Tooltip, Toast, Popover } from 'bootstrap'
-   ```
+    // or, specify which plugins you need:
+    import { Tooltip, Toast, Popover } from 'bootstrap'
+    ```
 
-   *[Read our JavaScript docs]([[docsref:/getting-started/javascript/]]) for more information on how to use Bootstrap’s plugins.*
+    *[Read our JavaScript docs]([[docsref:/getting-started/javascript/]]) for more information on how to use Bootstrap’s plugins.*
 
 4. **And you’re done! 🎉** With Modus Bootstrap’s source Sass and Bootstrap’s JS fully loaded, your local development server should now look like this:
 
-   <img class="img-fluid" src="/assets/img/guides/webpack-dev-server-bootstrap.png" alt="Webpack dev server running with Modus Bootstrap"/>
+    <img class="img-fluid" src="/assets/img/guides/webpack-dev-server-bootstrap.png" alt="Webpack dev server running with Modus Bootstrap"/>
 
-   Now you can start adding any Modus Bootstrap components you want to use. Be sure to [check out the complete Webpack example project](https://github.com/twbs/examples/tree/main/webpack) for how to include additional custom Sass and optimize your build by importing only the parts of Modus Bootstrap’s CSS and JS that you need.
+    Now you can start adding any Modus Bootstrap components you want to use. Be sure to [check out the complete Webpack example project](https://github.com/twbs/examples/tree/main/webpack) for how to include additional custom Sass and optimize your build by importing only the parts of Modus Bootstrap’s CSS and JS that you need.
 
 ## Production optimizations
 
@@ -263,33 +263,33 @@ Then instantiate and use the plugin in the Webpack configuration:
 --- a/webpack.config.js
 +++ b/webpack.config.js
 @@ -3,6 +3,7 @@
- const path = require('path')
- const autoprefixer = require('autoprefixer')
- const HtmlWebpackPlugin = require('html-webpack-plugin')
+  const path = require('path')
+  const autoprefixer = require('autoprefixer')
+  const HtmlWebpackPlugin = require('html-webpack-plugin')
 +const miniCssExtractPlugin = require('mini-css-extract-plugin')
 
- module.exports = {
-   mode: 'development',
+  module.exports = {
+    mode: 'development',
 @@ -17,7 +18,8 @@ module.exports = {
-     hot: true
-   },
-   plugins: [
+      hot: true
+    },
+    plugins: [
 -    new HtmlWebpackPlugin({ template: './src/index.html' })
 +    new HtmlWebpackPlugin({ template: './src/index.html' }),
 +    new miniCssExtractPlugin()
-   ],
-   module: {
-     rules: [
+    ],
+    module: {
+      rules: [
 @@ -25,8 +27,8 @@ module.exports = {
-         test: /\.(scss)$/,
-         use: [
-           {
+          test: /\.(scss)$/,
+          use: [
+            {
 -            // Adds CSS to the DOM by injecting a `<style>` tag
 -            loader: 'style-loader'
 +            // Extracts CSS for each JS file that includes CSS
 +            loader: miniCssExtractPlugin.loader
-           },
-           {
+            },
+            {
 ```
 
 After running `npm run build` again, there will be a new file `dist/main.css`, which will contain all of the CSS imported by `src/js/main.js`. If you view `dist/index.html` in your browser now, the style will be missing, as it is now in `dist/main.css`. You can include the generated CSS in `dist/index.html` like this:
@@ -298,13 +298,13 @@ After running `npm run build` again, there will be a new file `dist/main.css`, w
 --- a/dist/index.html
 +++ b/dist/index.html
 @@ -3,6 +3,7 @@
-   <head>
-     <meta charset="utf-8">
-     <meta name="viewport" content="width=device-width">
+    <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width">
 +    <link rel="stylesheet" href="./main.css">
-     <title>Modus Bootstrap w/ Webpack</title>
-   </head>
-   <body>
+      <title>Modus Bootstrap w/ Webpack</title>
+    </head>
+    <body>
 ```
 
 ### Extracting SVG files
@@ -317,9 +317,9 @@ Configure Webpack to extract inline SVG files like this:
 --- a/webpack.config.js
 +++ b/webpack.config.js
 @@ -23,6 +23,14 @@ module.exports = {
-   },
-   module: {
-     rules: [
+    },
+    module: {
+      rules: [
 +      {
 +        mimetype: 'image/svg+xml',
 +        scheme: 'data',
@@ -328,9 +328,9 @@ Configure Webpack to extract inline SVG files like this:
 +          filename: 'icons/[hash].svg'
 +        }
 +      },
-       {
-         test: /\.(scss)$/,
-         use: [
+        {
+          test: /\.(scss)$/,
+          use: [
 ```
 
 After running `npm run build` again, you’ll find the SVG files extracted into `dist/icons` and properly referenced from CSS.

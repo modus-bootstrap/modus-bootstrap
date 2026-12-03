@@ -44,7 +44,7 @@ modus-bootstrap/
 └── .browserslistrc
 ```
 
-Modus Bootstrap does not change Bootstrap’s JavaScript. Use the Bootstrap v6 JavaScript files with the Modus Bootstrap CSS. The install guide shows the CDN links. All CSS files support LTR and RTL layouts. Set `dir="rtl"` on the `<html>` element for RTL.
+Modus Bootstrap ships CSS and Sass only, with no JavaScript of its own. It does not change Bootstrap’s JavaScript. Use the Bootstrap v6 JavaScript files from the [`bootstrap` npm package](https://www.npmjs.com/package/bootstrap) or jsDelivr with the Modus Bootstrap CSS. The install guide shows the CDN links. The docs site loads Bootstrap’s JavaScript bundle from jsDelivr. All CSS files support LTR and RTL layouts. Set `dir="rtl"` on the `<html>` element for RTL.
 
 ## Design rules
 
@@ -57,7 +57,7 @@ The docs are at <https://modus-bootstrap.com/>. The docs source is in `site/`. T
 To run the docs locally:
 
 1. Run `npm install` to install the dependencies.
-2. Run `npm run dist` to build the CSS and JavaScript.
+2. Run `npm run dist` to build the CSS.
 3. Run `npm start` to watch the source files and start the docs server.
 4. Open <http://localhost:9001> in your browser.
 
@@ -67,7 +67,7 @@ Search the [existing issues](https://github.com/modus-bootstrap/modus-bootstrap/
 
 ## Contributing
 
-Read the [contributing guidelines](.github/CONTRIBUTING.md) before you open a pull request. If you change JavaScript, add [unit tests](js/tests). Run `npm test` to run the full test suite.
+Read the [contributing guidelines](.github/CONTRIBUTING.md) before you open a pull request. Run `npm test` to run the full test suite.
 
 ## Versioning
 

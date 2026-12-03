@@ -4,6 +4,10 @@ description: Bring Modus Bootstrap to life with our optional JavaScript plugins.
 toc: true
 ---
 
+<Callout>
+**Modus Bootstrap doesn’t ship its own JavaScript.** It styles Bootstrap’s JavaScript plugins without changing them, so use the JavaScript from the [`bootstrap` npm package](https://www.npmjs.com/package/bootstrap) or [jsDelivr]([[docsref:/getting-started/install#cdn]]). This documentation site loads Bootstrap’s JavaScript bundle from jsDelivr too.
+</Callout>
+
 ## JS components
 
 Curious which components explicitly require our JavaScript and Floating UI or Vanilla Calendar Pro?
@@ -24,7 +28,7 @@ Curious which components explicitly require our JavaScript and Floating UI or Va
 
 ## Individual or compiled
 
-Plugins can be included individually (using Bootstrap’s individual `js/dist/*.js`), or all at once using `bootstrap.js` or the minified `bootstrap.min.js` (don’t include both).
+Plugins can be included individually (using the individual `js/dist/*.js` files in the `bootstrap` package), or all at once using `bootstrap.js` or the minified `bootstrap.min.js` (don’t include both).
 
 If you use a bundler (Webpack, Parcel, Vite…), you can import only the plugins you need and your bundler will automatically tree-shake the rest:
 
@@ -329,11 +333,74 @@ Some JavaScript components can render or accept arbitrary HTML in their configur
 
 The tags and attributes allowed by default for tooltip and popover content are as follows. Any tags or attributes not explicitly allowed will be removed during sanitization:
 
-<JsDocs name="allow-list" file="js/src/util/sanitizer.ts" removeIndentation={false} />
+```ts
+const ARIA_ATTRIBUTE_PATTERN = /^aria-[\w-]*$/i
+
+export const DefaultAllowlist: SanitizerAllowList = {
+  // Global attributes allowed on any supplied element below.
+  '*': ['class', 'dir', 'id', 'lang', 'role', ARIA_ATTRIBUTE_PATTERN],
+  a: ['target', 'href', 'title', 'rel'],
+  area: [],
+  b: [],
+  br: [],
+  col: [],
+  code: [],
+  dd: [],
+  div: [],
+  dl: [],
+  dt: [],
+  em: [],
+  hr: [],
+  h1: [],
+  h2: [],
+  h3: [],
+  h4: [],
+  h5: [],
+  h6: [],
+  i: [],
+  img: ['src', 'srcset', 'alt', 'title', 'width', 'height'],
+  li: [],
+  ol: [],
+  p: [],
+  pre: [],
+  s: [],
+  small: [],
+  span: [],
+  sub: [],
+  sup: [],
+  strong: [],
+  u: [],
+  ul: []
+}
+```
 
 Icon options use a separate, tighter allowlist that covers the default SVG icons and common inline-icon markup:
 
-<JsDocs name="icon-allow-list" file="js/src/util/sanitizer.ts" removeIndentation={false} />
+```ts
+/**
+ * Allowlist for icon HTML options (NavOverflow `moreIcon`,
+ * and markup supplied via `[data-bs-overflow-icon]`). Covers the default SVG
+ * icons plus common inline-icon markup. Event-handler attributes and tags not
+ * listed here are stripped by `sanitizeHtml`.
+ */
+export const DefaultIconAllowlist: SanitizerAllowList = {
+  '*': ['class', 'role', ARIA_ATTRIBUTE_PATTERN],
+  // Attribute names are matched lowercased (see allowedAttribute). `viewBox` is
+  // listed as `viewbox` so the default SVG icons keep their coordinate system.
+  svg: ['xmlns', 'width', 'height', 'viewbox', 'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'focusable'],
+  path: ['d', 'fill', 'stroke', 'stroke-width', 'fill-rule', 'clip-rule'],
+  line: ['x1', 'y1', 'x2', 'y2', 'stroke', 'stroke-width', 'stroke-linecap'],
+  circle: ['cx', 'cy', 'r', 'fill', 'stroke', 'stroke-width'],
+  rect: ['x', 'y', 'width', 'height', 'rx', 'ry', 'fill', 'stroke', 'stroke-width'],
+  polyline: ['points', 'fill', 'stroke', 'stroke-width'],
+  polygon: ['points', 'fill', 'stroke', 'stroke-width'],
+  g: ['fill', 'stroke', 'stroke-width', 'transform'],
+  // No `use` here: `href` / `xlink:href` on <use> can load external SVG
+  // fragments. Apps that need sprites can extend this allowlist deliberately.
+  span: [],
+  i: []
+}
+```
 
 <Callout type="warning">
 **Exercise caution when using these advanced options.** Refer to [OWASP’s Cross Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) for more information. Vulnerabilities caused solely by disabling or modifying content sanitization are not considered within scope for Bootstrap’s security model.

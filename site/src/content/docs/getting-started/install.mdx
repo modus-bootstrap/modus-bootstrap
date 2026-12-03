@@ -3,9 +3,9 @@ title: Install Modus Bootstrap
 description: Add Modus Bootstrap to your project with CDN, package manager, or source files.
 toc: true
 aliases:
- - "/getting-started/"
- - "/docs/getting-started/"
- - "/getting-started/"
+  - "/getting-started/"
+  - "/docs/getting-started/"
+  - "/getting-started/"
 ---
 
 ## Install
@@ -31,13 +31,24 @@ The [Modus Bootstrap npm package](https://www.npmjs.com/package/modus-bootstrap)
 
 ### Using npm
 
+The `modus-bootstrap` package contains Modus Bootstrap’s CSS and Sass only. Modus Bootstrap doesn’t change Bootstrap’s JavaScript, so install the `bootstrap` package alongside it for the JavaScript plugins:
+
+<Code
+  tabs={[
+    { label: 'npm', code: 'npm install bootstrap @floating-ui/dom vanilla-calendar-pro', lang: 'bash' },
+    { label: 'pnpm', code: 'pnpm add bootstrap @floating-ui/dom vanilla-calendar-pro', lang: 'bash' },
+    { label: 'Yarn', code: 'yarn add bootstrap @floating-ui/dom vanilla-calendar-pro', lang: 'bash' },
+    { label: 'Bun', code: 'bun add bootstrap @floating-ui/dom vanilla-calendar-pro', lang: 'bash' }
+  ]}
+/>
+
 Using `import * as bootstrap from 'bootstrap'` will load all of Bootstrap’s plugins onto a `bootstrap` object. You can also import plugins individually for automatic tree shaking:
 
 ```js
 import { Tooltip, Toast, Popover } from 'bootstrap'
 ```
 
-You can also import plugins directly by loading the `/js/dist/*.js` files under the package’s top-level directory.
+You can also import plugins directly by loading the `/js/dist/*.js` files under the `bootstrap` package’s top-level directory.
 
 Modus Bootstrap’s `package.json` contains some additional metadata under the following keys:
 

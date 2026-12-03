@@ -18,22 +18,22 @@ We’re building a Parcel project with Modus Bootstrap from scratch, so there ar
 
 1. **Create a project folder and set up npm.** We’ll create the `my-project` folder and initialize npm with the `-y` argument to avoid it asking us all the interactive questions.
 
-   ```sh
-   mkdir my-project && cd my-project
-   npm init -y
-   ```
+    ```sh
+    mkdir my-project && cd my-project
+    npm init -y
+    ```
 
 2. **Install Parcel.** Unlike our Webpack guide, there’s only a single build tool dependency here. Parcel will automatically install language transformers (like Sass) as it detects them. We use `--save-dev` to signal that this dependency is only for development use and not for production.
 
-   ```sh
-   npm i --save-dev parcel
-   ```
+    ```sh
+    npm i --save-dev parcel
+    ```
 
-3. **Install Modus Bootstrap.** Now we can install Modus Bootstrap. We'll also install Floating UI and Vanilla Calendar Pro since some of our components depend on them. If you don’t plan on using menus, popovers, or tooltips, you can omit Floating UI. If you don’t plan on using the datepicker, you can omit Vanilla Calendar Pro.
+3. **Install Modus Bootstrap.** Now we can install Modus Bootstrap. Modus Bootstrap ships CSS and Sass only, so we'll also install Bootstrap for its JavaScript plugins, plus Floating UI and Vanilla Calendar Pro since some of those plugins depend on them. If you don’t need any JavaScript, you can install `modus-bootstrap` on its own. If you don’t plan on using menus, popovers, or tooltips, you can omit Floating UI. If you don’t plan on using the datepicker, you can omit Vanilla Calendar Pro.
 
-   ```sh
-   npm i --save modus-bootstrap @floating-ui/dom vanilla-calendar-pro
-   ```
+    ```sh
+    npm i --save modus-bootstrap bootstrap @floating-ui/dom vanilla-calendar-pro
+    ```
 
 Now that we have all the necessary dependencies installed, we can get to work creating the project files and importing Modus Bootstrap.
 
@@ -68,49 +68,49 @@ With dependencies installed and our project folder ready for us to start coding,
 
 1. **Fill in the `src/index.html` file.** Parcel needs a page to render, so we use our `index.html` page to set up some basic HTML, including our CSS and JavaScript files.
 
-   ```html
-   <!doctype html>
-   <html lang="en">
-     <head>
-       <meta charset="utf-8">
-       <meta name="viewport" content="width=device-width">
-       <title>Modus Bootstrap w/ Parcel</title>
-       <link rel="stylesheet" href="scss/styles.scss">
-       <script type="module" src="js/main.js"></script>
-     </head>
-     <body>
-       <div class="container py-4 px-3 mx-auto">
-         <h1>Hello, Modus Bootstrap and Parcel!</h1>
-         <button class="btn-solid theme-primary">Primary button</button>
-       </div>
-     </body>
-   </html>
-   ```
+    ```html
+    <!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width">
+        <title>Modus Bootstrap w/ Parcel</title>
+        <link rel="stylesheet" href="scss/styles.scss">
+        <script type="module" src="js/main.js"></script>
+      </head>
+      <body>
+        <div class="container py-4 px-3 mx-auto">
+          <h1>Hello, Modus Bootstrap and Parcel!</h1>
+          <button class="btn-solid theme-primary">Primary button</button>
+        </div>
+      </body>
+    </html>
+    ```
 
-   We’re including a little bit of Modus Bootstrap styling here with the `div class="container"` and `<button>` so that we see when Modus Bootstrap’s CSS is loaded by Parcel.
+    We’re including a little bit of Modus Bootstrap styling here with the `div class="container"` and `<button>` so that we see when Modus Bootstrap’s CSS is loaded by Parcel.
 
-   Parcel will automatically detect we’re using Sass and install the [Sass Parcel plugin](https://parceljs.org/languages/sass/) to support it. However, if you wish, you can also manually run `npm i --save-dev @parcel/transformer-sass`.
+    Parcel will automatically detect we’re using Sass and install the [Sass Parcel plugin](https://parceljs.org/languages/sass/) to support it. However, if you wish, you can also manually run `npm i --save-dev @parcel/transformer-sass`.
 
 2. **Add the Parcel npm scripts.** Open the `package.json` and add the following `start` script to the `scripts` object. We’ll use this script to start our Parcel development server and render the HTML file we created after it’s compiled into the `dist` directory.
 
-   ```json
-   {
+    ```json
+    {
       // ...
       "scripts": {
         "start": "parcel serve src/index.html --public-url / --dist-dir dist",
         "test": "echo \"Error: no test specified\" && exit 1"
       },
       // ...
-   }
-   ```
+    }
+    ```
 
 3. **And finally, we can start Parcel.** From the `my-project` folder in your terminal, run that newly added npm script:
 
-   ```sh
-   npm start
-   ```
+    ```sh
+    npm start
+    ```
 
-   <img class="img-fluid" src="/assets/img/guides/parcel-dev-server.png" alt="Parcel dev server running" />
+    <img class="img-fluid" src="/assets/img/guides/parcel-dev-server.png" alt="Parcel dev server running" />
 
 In the next and final section to this guide, we’ll import all of Modus Bootstrap’s CSS and Bootstrap’s JavaScript.
 
@@ -120,35 +120,35 @@ Importing Modus Bootstrap into Parcel requires two imports, one into our `styles
 
 1. **Import Modus Bootstrap’s CSS.** Add the following to `src/scss/styles.scss` to import all of Modus Bootstrap’s source Sass.
 
-   ```scss
-   // Import all of Modus Bootstrap’s CSS
-   @use "bootstrap/scss/bootstrap";
-   ```
+    ```scss
+    // Import all of Modus Bootstrap’s CSS
+    @use "bootstrap/scss/bootstrap";
+    ```
 
-   *You can also import our stylesheets individually if you want. [Read our Sass import docs]([[docsref:/customize/sass#importing]]) for details.*
+    *You can also import our stylesheets individually if you want. [Read our Sass import docs]([[docsref:/customize/sass#importing]]) for details.*
 
 2. **Import Bootstrap’s JS.** Add the following to `src/js/main.js` to import all of Bootstrap’s JS. Floating UI and Vanilla Calendar Pro will be imported automatically through Bootstrap.
 
-   ```js
-   // Import all of Bootstrap’s JS
-   import * as bootstrap from 'bootstrap'
-   ```
+    ```js
+    // Import all of Bootstrap’s JS
+    import * as bootstrap from 'bootstrap'
+    ```
 
-   You can also import JavaScript plugins individually as needed to keep bundle sizes down:
+    You can also import JavaScript plugins individually as needed to keep bundle sizes down:
 
-   ```js
-   import Alert from 'bootstrap/js/dist/alert'
+    ```js
+    import Alert from 'bootstrap/js/dist/alert'
 
-   // or, specify which plugins you need:
-   import { Tooltip, Toast, Popover } from 'bootstrap'
-   ```
+    // or, specify which plugins you need:
+    import { Tooltip, Toast, Popover } from 'bootstrap'
+    ```
 
-   *[Read our JavaScript docs]([[docsref:/getting-started/javascript/]]) for more information on how to use Bootstrap’s plugins.*
+    *[Read our JavaScript docs]([[docsref:/getting-started/javascript/]]) for more information on how to use Bootstrap’s plugins.*
 
 3. **And you’re done! 🎉** With Modus Bootstrap’s source Sass and Bootstrap’s JS fully loaded, your local development server should now look like this:
 
-   <img class="img-fluid" src="/assets/img/guides/parcel-dev-server-bootstrap.png" alt="Parcel dev server running with Modus Bootstrap" />
+    <img class="img-fluid" src="/assets/img/guides/parcel-dev-server-bootstrap.png" alt="Parcel dev server running with Modus Bootstrap" />
 
-   Now you can start adding any Modus Bootstrap components you want to use. Be sure to [check out the complete Parcel example project](https://github.com/twbs/examples/tree/main/parcel) for how to include additional custom Sass and optimize your build by importing only the parts of Modus Bootstrap’s CSS and JS that you need.
+    Now you can start adding any Modus Bootstrap components you want to use. Be sure to [check out the complete Parcel example project](https://github.com/twbs/examples/tree/main/parcel) for how to include additional custom Sass and optimize your build by importing only the parts of Modus Bootstrap’s CSS and JS that you need.
 
 <GuideFooter />
