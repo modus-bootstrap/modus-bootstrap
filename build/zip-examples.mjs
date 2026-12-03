@@ -27,10 +27,6 @@ const cssFiles = [
   'modus-bootstrap.min.css',
   'modus-bootstrap.min.css.map'
 ]
-const jsFiles = [
-  'bootstrap.bundle.min.js',
-  'bootstrap.bundle.min.js.map'
-]
 const imgFiles = [
   'bootstrap-logo.svg',
   'bootstrap-logo-white.svg'
@@ -57,7 +53,6 @@ sh.mkdir('-p', [
   distFolder,
   `${distFolder}/assets/brand/`,
   `${distFolder}/assets/dist/css/`,
-  `${distFolder}/assets/dist/js/`,
   `${distFolder}/assets/js/`
 ])
 
@@ -65,10 +60,6 @@ sh.cp('-Rf', `${docsDir}/examples/*`, distFolder)
 
 for (const file of cssFiles) {
   sh.cp('-f', `${docsDir}/dist/css/${file}`, `${distFolder}/assets/dist/css/`)
-}
-
-for (const file of jsFiles) {
-  sh.cp('-f', `${docsDir}/dist/js/${file}`, `${distFolder}/assets/dist/js/`)
 }
 
 for (const file of imgFiles) {

@@ -247,8 +247,6 @@
     ".cspell.json",
     ".vscode/",
     "dist/",
-    "js/dist/",
-    "js/coverage/",
     "*.min.*",
     "**/tests/**",
     "package-lock.json"

@@ -18,28 +18,28 @@ We’re building a Vite project with Modus Bootstrap from scratch, so there are 
 
 1. **Create a project folder and set up npm.** We’ll create the `my-project` folder and initialize npm with the `-y` argument to avoid it asking us all the interactive questions.
 
-   ```sh
-   mkdir my-project && cd my-project
-   npm init -y
-   ```
+    ```sh
+    mkdir my-project && cd my-project
+    npm init -y
+    ```
 
 2. **Install Vite.** Unlike our Webpack guide, there’s only a single build tool dependency here. We use `--save-dev` to signal that this dependency is only for development use and not for production.
 
-   ```sh
-   npm i --save-dev vite
-   ```
+    ```sh
+    npm i --save-dev vite
+    ```
 
-3. **Install Modus Bootstrap.** Now we can install Modus Bootstrap. We'll also install Floating UI and Vanilla Calendar Pro since some of our components depend on them. If you don’t plan on using menus, popovers, or tooltips, you can omit Floating UI. If you don’t plan on using the datepicker, you can omit Vanilla Calendar Pro.
+3. **Install Modus Bootstrap.** Now we can install Modus Bootstrap. Modus Bootstrap ships CSS and Sass only, so we'll also install Bootstrap for its JavaScript plugins, plus Floating UI and Vanilla Calendar Pro since some of those plugins depend on them. If you don’t need any JavaScript, you can install `modus-bootstrap` on its own. If you don’t plan on using menus, popovers, or tooltips, you can omit Floating UI. If you don’t plan on using the datepicker, you can omit Vanilla Calendar Pro.
 
-   ```sh
-   npm i --save modus-bootstrap @floating-ui/dom vanilla-calendar-pro
-   ```
+    ```sh
+    npm i --save modus-bootstrap bootstrap @floating-ui/dom vanilla-calendar-pro
+    ```
 
 4. **Install additional dependency.** In addition to Vite and Modus Bootstrap, we need another dependency (Sass) to properly import and bundle Modus Bootstrap’s CSS.
 
-   ```sh
-   npm i --save-dev sass
-   ```
+    ```sh
+    npm i --save-dev sass
+    ```
 
 Now that we have all the necessary dependencies installed and set up, we can get to work creating the project files and importing Modus Bootstrap.
 
@@ -75,62 +75,62 @@ With dependencies installed and our project folder ready for us to start coding,
 
 1. **Open `vite.config.js` in your editor.** Since it’s blank, we'll need to add some boilerplate config to it so we can start our server. This part of the config tells Vite where to look for our project’s JavaScript and how the development server should behave (pulling from the `src` folder with hot reload).
 
-   ```js
-   import { resolve } from 'path'
+    ```js
+    import { resolve } from 'path'
 
-   export default {
-     root: resolve(__dirname, 'src'),
-     build: {
-       outDir: '../dist'
-     },
-     server: {
-       port: 8080
-     }
-   }
-   ```
+    export default {
+      root: resolve(__dirname, 'src'),
+      build: {
+        outDir: '../dist'
+      },
+      server: {
+        port: 8080
+      }
+    }
+    ```
 
 2. **Next we fill in `src/index.html`.** This is the HTML page Vite will load in the browser to utilize the bundled CSS and JS we'll add to it in later steps.
 
-   ```html
-   <!doctype html>
-   <html lang="en">
-     <head>
-       <meta charset="utf-8">
-       <meta name="viewport" content="width=device-width">
-       <title>Modus Bootstrap w/ Vite</title>
-       <script type="module" src="./js/main.js"></script>
-     </head>
-     <body>
-       <div class="container py-4 px-3 mx-auto">
-         <h1>Hello, Modus Bootstrap and Vite!</h1>
-         <button class="btn-solid theme-primary">Primary button</button>
-       </div>
-     </body>
-   </html>
-   ```
+    ```html
+    <!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width">
+        <title>Modus Bootstrap w/ Vite</title>
+        <script type="module" src="./js/main.js"></script>
+      </head>
+      <body>
+        <div class="container py-4 px-3 mx-auto">
+          <h1>Hello, Modus Bootstrap and Vite!</h1>
+          <button class="btn-solid theme-primary">Primary button</button>
+        </div>
+      </body>
+    </html>
+    ```
 
-   We’re including a little bit of Modus Bootstrap styling here with the `div class="container"` and `<button>` so that we see when Modus Bootstrap’s CSS is loaded by Vite.
+    We’re including a little bit of Modus Bootstrap styling here with the `div class="container"` and `<button>` so that we see when Modus Bootstrap’s CSS is loaded by Vite.
 
 3. **Now we need an npm script to run Vite.** Open `package.json` and add the `start` script shown below (you should already have the test script). We'll use this script to start our local Vite dev server.
 
-   ```json
-   {
-     // ...
-     "scripts": {
-       "start": "vite",
-       "test": "echo \"Error: no test specified\" && exit 1"
-     },
-     // ...
-   }
-   ```
+    ```json
+    {
+      // ...
+      "scripts": {
+        "start": "vite",
+        "test": "echo \"Error: no test specified\" && exit 1"
+      },
+      // ...
+    }
+    ```
 
 4. **And finally, we can start Vite.** From the `my-project` folder in your terminal, run that newly added npm script:
 
-   ```sh
-   npm start
-   ```
+    ```sh
+    npm start
+    ```
 
-   <img class="img-fluid" src="/assets/img/guides/vite-dev-server.png" alt="Vite dev server running" />
+    <img class="img-fluid" src="/assets/img/guides/vite-dev-server.png" alt="Vite dev server running" />
 
 In the next and final section to this guide, we’ll import all of Modus Bootstrap’s CSS and Bootstrap’s JavaScript.
 
@@ -138,38 +138,38 @@ In the next and final section to this guide, we’ll import all of Modus Bootstr
 
 1. **Import Modus Bootstrap’s CSS.** Add the following to `src/scss/styles.scss` to import all of Modus Bootstrap’s source Sass.
 
-   ```scss
-   // Import all of Modus Bootstrap’s CSS
-   @use "bootstrap/scss/bootstrap";
-   ```
+    ```scss
+    // Import all of Modus Bootstrap’s CSS
+    @use "bootstrap/scss/bootstrap";
+    ```
 
-   *You can also import our stylesheets individually if you want. [Read our Sass import docs]([[docsref:/customize/sass#importing]]) for details.*
+    *You can also import our stylesheets individually if you want. [Read our Sass import docs]([[docsref:/customize/sass#importing]]) for details.*
 
 2. **Next we load the CSS and import Bootstrap’s JavaScript.** Add the following to `src/js/main.js` to load the CSS and import all of Bootstrap’s JS. Floating UI and Vanilla Calendar Pro will be imported automatically through Bootstrap.
 
-   ```js
-   // Import our custom CSS
-   import '../scss/styles.scss'
+    ```js
+    // Import our custom CSS
+    import '../scss/styles.scss'
 
-   // Import all of Bootstrap’s JS
-   import * as bootstrap from 'bootstrap'
-   ```
+    // Import all of Bootstrap’s JS
+    import * as bootstrap from 'bootstrap'
+    ```
 
-   You can also import JavaScript plugins individually as needed to keep bundle sizes down:
+    You can also import JavaScript plugins individually as needed to keep bundle sizes down:
 
-   ```js
-   import Alert from 'bootstrap/js/dist/alert';
+    ```js
+    import Alert from 'bootstrap/js/dist/alert';
 
-   // or, specify which plugins you need:
-   import { Tooltip, Toast, Popover } from 'bootstrap';
-   ```
+    // or, specify which plugins you need:
+    import { Tooltip, Toast, Popover } from 'bootstrap';
+    ```
 
-   *[Read our JavaScript docs]([[docsref:/getting-started/javascript/]]) for more information on how to use Bootstrap’s plugins.*
+    *[Read our JavaScript docs]([[docsref:/getting-started/javascript/]]) for more information on how to use Bootstrap’s plugins.*
 
 3. **And you’re done! 🎉** With Modus Bootstrap’s source Sass and Bootstrap’s JS fully loaded, your local development server should now look like this:
 
-   <img class="img-fluid" src="/assets/img/guides/vite-dev-server-bootstrap.png" alt="Vite dev server running with Modus Bootstrap" />
+    <img class="img-fluid" src="/assets/img/guides/vite-dev-server-bootstrap.png" alt="Vite dev server running with Modus Bootstrap" />
 
-   Now you can start adding any Modus Bootstrap components you want to use. Be sure to [check out the complete Vite example project](https://github.com/twbs/examples/tree/main/vite) for how to include additional custom Sass and optimize your build by importing only the parts of Modus Bootstrap’s CSS and JS that you need.
+    Now you can start adding any Modus Bootstrap components you want to use. Be sure to [check out the complete Vite example project](https://github.com/twbs/examples/tree/main/vite) for how to include additional custom Sass and optimize your build by importing only the parts of Modus Bootstrap’s CSS and JS that you need.
 
 <GuideFooter />

@@ -1,10 +1,8 @@
 import eslintConfigXo from 'eslint-config-xo'
 import unicorn from 'eslint-plugin-unicorn'
 import importXPlugin from 'eslint-plugin-import-x'
-import html from 'eslint-plugin-html'
 import markdown from '@eslint/markdown'
 import globals from 'globals'
-import tseslint from 'typescript-eslint'
 
 const importRules = {
   'import/extensions': [
@@ -191,7 +189,6 @@ const eslintConfig = [
       '**/vendor/**',
       '_site/**',
       'site/public/**',
-      'js/coverage/**',
       'site/static/sw.js',
       'site/static/docs/**/assets/sw.js',
       'site/layouts/partials/**',
@@ -239,39 +236,6 @@ const eslintConfig = [
     }
   },
 
-  // js/** — ESM source
-  {
-    files: ['js/**'],
-    languageOptions: {
-      sourceType: 'module'
-    }
-  },
-
-  // js/**/*.ts — TypeScript sources, plus the `.mts` Vitest config
-  ...tseslint.configs.recommended.map(config => ({
-    ...config,
-    files: ['js/**/*.{ts,mts}']
-  })),
-  {
-    files: ['js/**/*.{ts,mts}'],
-    rules: {
-      // The DOM plumbing (event registry, config merging) is inherently
-      // dynamic; explicit `any` marks those seams
-      '@typescript-eslint/no-explicit-any': 'off'
-    }
-  },
-
-  // TS sources and the specs that import them use ESM-style `.js` specifiers
-  // that resolve to `.ts` files, which these rules misread; tsc (moduleResolution
-  // nodenext) enforces the extensions instead
-  {
-    files: ['js/**/*.{ts,mts}', 'js/tests/unit/**'],
-    rules: {
-      'import/extensions': 'off',
-      'import-x/extensions': 'off'
-    }
-  },
-
   // CJS files — Node.js environment, script mode
   {
     files: ['**/*.cjs'],
@@ -285,63 +249,6 @@ const eslintConfig = [
     rules: {
       strict: 'off',
       'unicorn/prefer-module': 'off'
-    }
-  },
-
-  // Integration test entry points — browser ESM
-  {
-    files: [
-      'js/tests/integration/bundle*.js'
-    ],
-    languageOptions: {
-      globals: {
-        ...globals.browser
-      },
-      sourceType: 'module'
-    }
-  },
-
-  // js/tests/types/** — compile-time type assertions, never executed
-  {
-    files: ['js/tests/types/**'],
-    rules: {
-      '@typescript-eslint/no-unused-vars': 'off',
-      '@typescript-eslint/no-unused-expressions': 'off',
-      'no-new': 'off',
-      'no-void': 'off'
-    }
-  },
-
-  // js/tests/unit/** — jasmine
-  {
-    files: ['js/tests/unit/**'],
-    languageOptions: {
-      globals: {
-        ...globals.jasmine
-      }
-    },
-    rules: {
-      'max-nested-callbacks': 'off',
-      'no-console': 'off',
-      'unicorn/consistent-function-scoping': 'off',
-      'unicorn/no-useless-undefined': 'off',
-      'unicorn/prefer-add-event-listener': 'off'
-    }
-  },
-
-  // js/tests/visual/** — HTML files with inline scripts
-  {
-    files: ['js/tests/visual/**'],
-    plugins: {
-      html
-    },
-    settings: {
-      'html/html-extensions': ['.html']
-    },
-    rules: {
-      'no-console': 'off',
-      'no-new': 'off',
-      'unicorn/no-array-for-each': 'off'
     }
   },
 
@@ -421,14 +328,6 @@ const eslintConfig = [
     files: ['**/*.md/*.js', '**/*.md/*.mjs'],
     rules: {
       'unicorn/prefer-node-protocol': 'off'
-    }
-  },
-
-  // Markdown TypeScript code blocks — parsed for syntax only, never type-checked
-  {
-    files: ['**/*.md/*.ts'],
-    languageOptions: {
-      parser: tseslint.parser
     }
   },
 

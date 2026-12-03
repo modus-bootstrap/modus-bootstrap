@@ -14,7 +14,6 @@ const skillOrder = [
   'bootstrap-parcel',
   'bootstrap-vite',
   'bootstrap-component',
-  'bootstrap-component-js',
   'bootstrap-color-system',
   'bootstrap-utility-api'
 ]

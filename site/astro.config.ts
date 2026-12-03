@@ -1,4 +1,3 @@
-import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'astro/config'
 import { rehypeHeadingIds } from '@astrojs/markdown-remark'
 import { unified } from '@astrojs/markdown-remark'
@@ -15,10 +14,11 @@ import { rehypeBsTable } from './src/libs/rehype'
 import { remarkBsConfig, remarkBsDocsref } from './src/libs/remark'
 import { stackblitzPlugin } from './src/plugins/stackblitz-plugin'
 
-// Resolve `@bootstrap` to the same on-disk Bootstrap bundle the docs ship, so
-// every docs script imports from a single module instance (no duplicated
-// component registries). Mirrors the `@bootstrap` alias in `tsconfig.json`.
-const bootstrapBundlePath = fileURLToPath(new URL('../dist/js/bootstrap.bundle.js', import.meta.url))
+// Bootstrap's JavaScript isn't built in this repository. Point `@bootstrap` at
+// the upstream bundle on jsDelivr so every docs script imports from a single
+// module instance (no duplicated component registries). Vite leaves the URL
+// import external, and the import map in `Head.astro` checks its SRI hash.
+const bootstrapBundleUrl = getConfig().cdn.js_bundle
 
 const isDev = process.env.NODE_ENV === 'development'
 
@@ -103,7 +103,7 @@ export default defineConfig({
     plugins: [stackblitzPlugin()],
     resolve: {
       alias: {
-        '@bootstrap': bootstrapBundlePath
+        '@bootstrap': bootstrapBundleUrl
       }
     }
   }

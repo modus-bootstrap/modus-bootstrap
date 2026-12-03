@@ -12,7 +12,7 @@ Thanks for helping out. Please read the [Code of Conduct](CODE_OF_CONDUCT.md) fi
 
 1. Fork the repo and create a branch off `main`.
 2. Run `npm install`.
-3. Edit the source files only: Sass in `scss/`, JavaScript in `js/src/`, and docs in `site/src/content/docs/`. Don't commit `dist/` or `js/dist/`.
+3. Edit the source files only: Sass in `scss/` and docs in `site/src/content/docs/`. Don't commit `dist/`. This repo has no JavaScript source: Modus Bootstrap uses Bootstrap's own JavaScript, which the docs load from jsDelivr. Report JavaScript bugs to [Bootstrap](https://github.com/twbs/bootstrap/issues).
 4. Run `npm start` to preview the docs locally, and `npm test` before you push.
 5. Open a pull request against `main` with a clear title and description. Keep it focused on one change.
 

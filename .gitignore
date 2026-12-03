@@ -37,7 +37,6 @@ Thumbs.db
 
 # Folders to ignore
 /dist-sass/
-/js/coverage/
 **/node_modules/**
 
 # Site
@@ -45,5 +44,3 @@ Thumbs.db
 /site/node_modules
 /site/.astro
 /site/public
-
-/js/dist

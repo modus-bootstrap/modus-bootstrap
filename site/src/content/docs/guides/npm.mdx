@@ -23,10 +23,10 @@ We’re building a npm project with Modus Bootstrap from scratch, so there are s
     npm init -y
     ```
 
-2. **Install Modus Bootstrap.** Now we can install Modus Bootstrap. We’ll also install Floating UI and Vanilla Calendar Pro since some of our components depend on them. If you don’t plan on using menus, popovers, or tooltips, you can omit Floating UI. If you don’t plan on using the datepicker, you can omit Vanilla Calendar Pro.
+2. **Install Modus Bootstrap.** Now we can install Modus Bootstrap. Modus Bootstrap ships CSS and Sass only, so we’ll also install Bootstrap for its JavaScript plugins, plus Floating UI and Vanilla Calendar Pro since some of those plugins depend on them. If you don’t need any JavaScript, you can install `modus-bootstrap` on its own. If you don’t plan on using menus, popovers, or tooltips, you can omit Floating UI. If you don’t plan on using the datepicker, you can omit Vanilla Calendar Pro.
 
     ```sh
-    npm i --save modus-bootstrap @floating-ui/dom vanilla-calendar-pro
+    npm i --save modus-bootstrap bootstrap @floating-ui/dom vanilla-calendar-pro
     ```
 
 3. **Install additional dependencies.** In addition to Modus Bootstrap, we need a few more dependencies to compile and post-process our CSS. Sass compiles our source `.scss` files into CSS. PostCSS then adds the `bs-` prefix to CSS custom properties and Autoprefixer handles browser compatibility. We install the `postcss-cli` package so we can run PostCSS from the command line.
@@ -109,14 +109,14 @@ With dependencies installed and our project folder ready for us to start coding,
           <h1>Hello, Modus Bootstrap and npm!</h1>
           <button class="btn-solid theme-primary">Primary button</button>
         </div>
-        <script type="module" src="node_modules/modus-bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+        <script type="module" src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
       </body>
     </html>
     ```
 
     We’re including a little bit of Modus Bootstrap styling here with the `div class="container"` and `<button>` so that we see when Modus Bootstrap’s CSS is loaded by our npm scripts. Since this setup doesn’t use a JavaScript bundler, we load Bootstrap’s pre-built JS bundle directly via a `<script>` tag.
 
-   *[Read our JavaScript docs]([[docsref:/getting-started/javascript/]]) for more information on how to use Bootstrap’s plugins.*
+    *[Read our JavaScript docs]([[docsref:/getting-started/javascript/]]) for more information on how to use Bootstrap’s plugins.*
 
 3. **Add npm scripts to `package.json`.** Open `package.json` and add the following scripts. We use `sass` to compile our Sass (with `--load-path=node_modules` so it can resolve Modus Bootstrap), `postcss-cli` to prefix CSS variables and apply Autoprefixer, `nodemon` to watch for changes, `npm-run-all` to run scripts in sequence or in parallel, `sirv-cli` to serve our project, and `stylelint` to lint our Sass.
 
@@ -166,7 +166,7 @@ Importing Modus Bootstrap into our project requires adding a Sass import to our 
     @use "bootstrap/scss/bootstrap";
     ```
 
-   *You can also import our stylesheets individually if you want. [Read our Sass import docs]([[docsref:/customize/sass#importing]]) for details.*
+    *You can also import our stylesheets individually if you want. [Read our Sass import docs]([[docsref:/customize/sass#importing]]) for details.*
 
 2. **Optionally, customize Modus Bootstrap’s Sass tokens.** Since Modus Bootstrap uses Sass modules (`@use`/`@forward`), you can override default values using the `with ()` syntax. You only need to include the keys you want to change — Modus Bootstrap merges your overrides with its defaults.
 
@@ -183,7 +183,7 @@ Importing Modus Bootstrap into our project requires adding a Sass import to our 
     );
     ```
 
-   *[Read our Sass customization docs]([[docsref:/customize/sass#token-defaults]]) for the full list of available token maps and options.*
+    *[Read our Sass customization docs]([[docsref:/customize/sass#token-defaults]]) for the full list of available token maps and options.*
 
 3. **And you’re done! 🎉** With Modus Bootstrap’s source Sass fully loaded, your local development server should now look like this:
 
