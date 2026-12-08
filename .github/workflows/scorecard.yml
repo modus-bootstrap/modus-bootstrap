@@ -3,10 +3,8 @@ name: OpenSSF Scorecard
 on:
   branch_protection_rule:
   schedule:
+    # Weekly is enough for the badge; running on every push to main only repeated the same result.
     - cron: "30 4 * * 1"
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions: read-all
@@ -15,6 +13,7 @@ jobs:
   analysis:
     name: Scorecard analysis
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       # publish results to the OpenSSF REST API for the badge
       id-token: write

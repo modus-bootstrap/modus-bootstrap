@@ -4,12 +4,16 @@ on:
   push:
     branches:
       - main
-      - v6-dev
   pull_request:
   workflow_dispatch:
 
 env:
   FORCE_COLOR: 2
+
+# Cancel a superseded run when a pull request gets new commits; runs on main always finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -17,6 +21,7 @@ permissions:
 jobs:
   lint:
     runs-on: ubuntu-slim
+    timeout-minutes: 15
 
     steps:
       - name: Clone repository
@@ -25,7 +30,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: ".nvmrc"
           cache: npm

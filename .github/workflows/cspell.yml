@@ -4,12 +4,16 @@ on:
   push:
     branches:
       - main
-      - v6-dev
   pull_request:
   workflow_dispatch:
 
 env:
   FORCE_COLOR: 2
+
+# Cancel a superseded run when a pull request gets new commits; runs on main always finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -21,6 +25,7 @@ jobs:
       contents: read
       pull-requests: read
     runs-on: ubuntu-slim
+    timeout-minutes: 10
 
     steps:
       - name: Clone repository
@@ -29,7 +34,7 @@ jobs:
           persist-credentials: false
 
       - name: Run cspell
-        uses: streetsidesoftware/cspell-action@ce1816e4ce36532956ac6e983737392774b6e169 # v9.2.0
+        uses: streetsidesoftware/cspell-action@6775881c37fa4d293f36b318316d59d03c839b39 # v9.3.0
         with:
           config: ".cspell.json"
           files: |

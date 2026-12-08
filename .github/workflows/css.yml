@@ -4,19 +4,39 @@ on:
   push:
     branches:
       - main
-      - v6-dev
+    paths:
+      - "scss/**"
+      - "build/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".nvmrc"
+      - ".github/workflows/css.yml"
   pull_request:
+    paths:
+      - "scss/**"
+      - "build/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".nvmrc"
+      - ".github/workflows/css.yml"
   workflow_dispatch:
 
 env:
   FORCE_COLOR: 2
+
+# Cancel a superseded run when a pull request gets new commits; runs on main always finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
 
 jobs:
   css:
+    # Playwright installs browser system packages with apt, so this needs a full runner, not ubuntu-slim.
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Clone repository
@@ -25,7 +45,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: ".nvmrc"
           cache: npm
@@ -38,6 +58,17 @@ jobs:
 
       - name: Run CSS tests
         run: npm run css-test
+
+      - name: Get Playwright version
+        id: playwright
+        run: echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      # Reuse the downloaded browsers until the Playwright version changes.
+      - name: Cache Playwright browsers
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
 
       - name: Install grid test browsers
         run: npx playwright install --with-deps chromium firefox webkit
