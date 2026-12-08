@@ -26,7 +26,7 @@ jobs:
         run: gh pr merge "$PR_URL" --auto --squash
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
-          # Merges made with GITHUB_TOKEN don't start the push workflows on main (CI, Bundlewatch,
-          # Scorecard). Add an AUTO_MERGE_TOKEN secret (fine-grained token with Contents and Pull
+          # Merges made with GITHUB_TOKEN don't start the push workflows on main (docs deploy, CSS,
+          # Lint). Add an AUTO_MERGE_TOKEN secret (fine-grained token with Contents and Pull
           # requests read/write on this repository) so they do.
           GH_TOKEN: ${{ secrets.AUTO_MERGE_TOKEN || github.token }}
