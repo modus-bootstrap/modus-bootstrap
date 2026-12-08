@@ -29,10 +29,10 @@ We’re building a Vite project with Modus Bootstrap from scratch, so there are 
     npm i --save-dev vite
     ```
 
-3. **Install Modus Bootstrap.** Now we can install Modus Bootstrap. Modus Bootstrap ships CSS and Sass only, so we'll also install Bootstrap for its JavaScript plugins, plus Floating UI and Vanilla Calendar Pro since some of those plugins depend on them. If you don’t need any JavaScript, you can install `modus-bootstrap` on its own. If you don’t plan on using menus, popovers, or tooltips, you can omit Floating UI. If you don’t plan on using the datepicker, you can omit Vanilla Calendar Pro.
+3. **Install Modus Bootstrap.** Now we can install Modus Bootstrap. Modus Bootstrap ships CSS and Sass only, so we'll also install Bootstrap for its JavaScript plugins (use `bootstrap@next` to get the Bootstrap 6 prerelease; plain `bootstrap` installs the latest stable release), plus Floating UI and Vanilla Calendar Pro since some of those plugins depend on them. If you don’t need any JavaScript, you can install `modus-bootstrap` on its own. If you don’t plan on using menus, popovers, or tooltips, you can omit Floating UI. If you don’t plan on using the datepicker, you can omit Vanilla Calendar Pro.
 
     ```sh
-    npm i --save modus-bootstrap bootstrap @floating-ui/dom vanilla-calendar-pro
+    npm i --save modus-bootstrap bootstrap@next @floating-ui/dom vanilla-calendar-pro
     ```
 
 4. **Install additional dependency.** In addition to Vite and Modus Bootstrap, we need another dependency (Sass) to properly import and bundle Modus Bootstrap’s CSS.

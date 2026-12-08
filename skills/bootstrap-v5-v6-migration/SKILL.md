@@ -158,6 +158,9 @@ New button variants: `.btn-solid`, `.btn-outline`, `.btn-subtle`, `.btn-text`, `
 | `.form-select` | `.form-control` (on `<select>`) |
 | `.clearfix` | `.d-flow-root` |
 | `.has-validation` | Remove (no longer needed) |
+| `.link-primary`, `.link-danger`, etc. | `.theme-primary`, `.theme-danger`, etc. on the link (`:hover` only: v5 also changed the color on `:focus`) |
+| `.link-body-emphasis` | `.theme-inverse` on the link, or `.fg-body` for no hover color |
+| `.link-light`, `.link-dark` | `.fg-white`, `.fg-black` (no hover color) |
 
 ### Font size classes
 
@@ -592,5 +595,6 @@ The `data-bs-spy="scroll"` markup and the `activate.bs.scrollspy` event are unch
     - `.carousel-control-prev/next`, `.carousel-caption`, `.carousel-dark`, `.carousel-stacked` (all removed)
     - `.fs-1`–`.fs-6` (should be `.fs-4xl` … `.fs-md`)
     - `.link-offset-*` / `.link-underline-*` (now `.underline-offset-*` / `.underline-*`)
+    - `.link-primary`, `.link-danger` and the other `.link-{color}` classes, `.link-body-emphasis`, `.link-light`, `.link-dark` (removed: see the link rows of the class table above)
     - ScrollSpy `offset` / `method` options (removed — use `topMargin`)
 3. Test in browser — v6 requires support for `oklch()` and `color-mix()`.
