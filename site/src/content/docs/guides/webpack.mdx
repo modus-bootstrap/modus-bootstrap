@@ -25,10 +25,10 @@ We’re building a Webpack project with Modus Bootstrap from scratch, so there a
     npm i --save-dev webpack webpack-cli webpack-dev-server html-webpack-plugin
     ```
 
-3. **Install Modus Bootstrap.** Now we can install Modus Bootstrap. Modus Bootstrap ships CSS and Sass only, so we'll also install Bootstrap for its JavaScript plugins, plus Floating UI and Vanilla Calendar Pro since some of those plugins depend on them. If you don’t need any JavaScript, you can install `modus-bootstrap` on its own. If you don’t plan on using menus, popovers, or tooltips, you can omit Floating UI. If you don’t plan on using the datepicker, you can omit Vanilla Calendar Pro.
+3. **Install Modus Bootstrap.** Now we can install Modus Bootstrap. Modus Bootstrap ships CSS and Sass only, so we'll also install Bootstrap for its JavaScript plugins (use `bootstrap@next` to get the Bootstrap 6 prerelease; plain `bootstrap` installs the latest stable release), plus Floating UI and Vanilla Calendar Pro since some of those plugins depend on them. If you don’t need any JavaScript, you can install `modus-bootstrap` on its own. If you don’t plan on using menus, popovers, or tooltips, you can omit Floating UI. If you don’t plan on using the datepicker, you can omit Vanilla Calendar Pro.
 
     ```sh
-    npm i --save modus-bootstrap bootstrap @floating-ui/dom vanilla-calendar-pro
+    npm i --save modus-bootstrap bootstrap@next @floating-ui/dom vanilla-calendar-pro
     ```
 
 4. **Install additional dependencies.** In addition to Webpack and Modus Bootstrap, we need a few more dependencies to properly import and bundle Modus Bootstrap’s CSS and Bootstrap’s JS with Webpack. These include Sass, some loaders, and Autoprefixer.
