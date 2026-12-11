@@ -70,10 +70,15 @@
     gap: .5rem;
 
     > label,
-    > .form-label,
-    > legend {
+    > .form-label:not(legend) {
       justify-self: start;
       margin-bottom: 0;
+    }
+
+    > legend {
+      float: none;
+      width: auto;
+      margin-bottom: .5rem;
     }
   }
 }

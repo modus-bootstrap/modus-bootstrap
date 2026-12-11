@@ -36,7 +36,7 @@ for (const file of cssFiles) {
 
   console.log(`Minifying ${file}...`)
 
-  const inputCss = fs.readFileSync(inputPath, 'utf8')
+  const inputCss = fs.readFileSync(inputPath, 'utf8').replace(/^@charset "UTF-8";/, '')
   const inputMap = fs.existsSync(`${inputPath}.map`) ?
     JSON.parse(fs.readFileSync(`${inputPath}.map`, 'utf8')) :
     undefined
