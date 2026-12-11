@@ -4,7 +4,23 @@ on:
   push:
     branches:
       - main
+    paths:
+      - "scss/**"
+      - "build/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".nvmrc"
+      - ".bundlewatch.config.json"
+      - ".github/workflows/bundlewatch.yml"
   pull_request:
+    paths:
+      - "scss/**"
+      - "build/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".nvmrc"
+      - ".bundlewatch.config.json"
+      - ".github/workflows/bundlewatch.yml"
   workflow_dispatch:
 
 env:
@@ -36,7 +52,7 @@ jobs:
           cache: npm
 
       - name: Install npm dependencies
-        run: npm ci
+        run: npm ci --no-fund --no-audit
 
       - name: Run dist
         run: npm run dist

@@ -12,6 +12,11 @@ on:
     types: [opened, synchronize, reopened, closed]
     branches:
       - main
+    paths:
+      - "**"
+      - "!.github/**"
+      - "!*.md"
+      - ".github/workflows/azure-static-web-apps-ashy-bay-07d626e10.yml"
 
 # One run per PR at a time. When a PR closes, cancel any deploy still in
 # progress, so it cannot recreate the staging environment after the close job deletes it.
@@ -45,7 +50,7 @@ jobs:
           node-version-file: ".nvmrc"
           cache: npm
       - name: Install npm dependencies
-        run: npm ci
+        run: npm ci --no-fund --no-audit
       # The docs build copies the compiled CSS from `dist/`, so build it first.
       # This job also stands in for a separate docs build check: it builds the docs on every PR.
       - name: Build CSS
