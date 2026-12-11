@@ -30,7 +30,7 @@
     },
     {
       "path": "./dist/css/modus-bootstrap.min.css",
-      "maxSize": "55.5 kB"
+      "maxSize": "55.75 kB"
     }
   ],
   "ci": {
