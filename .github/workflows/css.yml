@@ -51,7 +51,7 @@ jobs:
           cache: npm
 
       - name: Install npm dependencies
-        run: npm ci
+        run: npm ci --no-fund --no-audit
 
       - name: Build CSS
         run: npm run css
