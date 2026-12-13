@@ -727,7 +727,7 @@ export const body_class = 'bg-1'
           ...getData('theme-colors').map((themeColor) => `
           <button type="button" class="btn-solid theme-${themeColor.name}">${themeColor.title}</button>
           `),
-          `<button type="button" class="btn-solid theme-link">Link</button>`]} />
+          `<button type="button" class="btn-link">Link</button>`]} />
 
         <Example showMarkup={false} code={getData('theme-colors').map((themeColor) => `
           <button type="button" class="btn-outline theme-${themeColor.name}">${themeColor.title}</button>
@@ -1213,7 +1213,7 @@ export const body_class = 'bg-1'
                 </ul>
                 <form class="d-flex" role="search">
                   <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-                  <button class="btn-solid theme-outline-dark" type="submit">Search</button>
+                  <button class="btn-outline theme-secondary" type="submit">Search</button>
                 </form>
               </dialog>
             </div>
@@ -1252,7 +1252,7 @@ export const body_class = 'bg-1'
                 </ul>
                 <form class="d-flex" role="search">
                   <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-                  <button class="btn-solid theme-outline-light" type="submit">Search</button>
+                  <button class="btn-outline theme-secondary" type="submit">Search</button>
                 </form>
               </dialog>
             </div>

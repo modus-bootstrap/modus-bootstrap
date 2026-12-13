@@ -95,7 +95,7 @@ export const extra_css = ['navbar.css']
 </svg>
 
 
-  <nav class="navbar navbar-github navbar-dark bg-dark border-bottom" data-bs-theme="dark" aria-label="Notifications toolbar">
+  <nav class="navbar navbar-github border-bottom" data-bs-theme="dark" aria-label="Notifications toolbar">
     <div class="container-fluid gap-2">
       <div class="d-flex align-items-center gap-2">
         <button
@@ -112,7 +112,7 @@ export const extra_css = ['navbar.css']
 
         <a class="navbar-brand d-inline-flex align-items-center gap-2 p-0 me-0" href="#">
           <svg class="bi flex-shrink-0" width="32" height="32" aria-hidden="true"><use href="#github"/></svg>
-          <span class="fs-5 fw-semibold fg-white">Notifications</span>
+          <span class="fs-lg fw-semibold fg-white">Notifications</span>
         </a>
       </div>
 
@@ -136,19 +136,19 @@ export const extra_css = ['navbar.css']
               <a class="menu-item" href="#">In immersive chat</a>
               <a class="menu-item" href="#">In a space</a>
               <hr class="menu-divider">
-               <div class="submenu">
-    <button class="menu-item pe-3" type="button">Download for...</button>
-    <div class="menu">
-      <a class="menu-item" href="#">VS Code</a>
-      <a class="menu-item" href="#">Visual Studio</a>
-      <a class="menu-item" href="#">XCode</a>
-      <a class="menu-item" href="#">JetBrains</a>
-      <a class="menu-item" href="#">Eclipse</a>
-      <a class="menu-item" href="#">Neovim</a>
-      <hr class="menu-divider">
-      <a class="menu-item" href="#">CLI</a>
-    </div>
-  </div>
+              <div class="submenu">
+                <button class="menu-item pe-3" type="button">Download for...</button>
+                <div class="menu">
+                  <a class="menu-item" href="#">VS Code</a>
+                  <a class="menu-item" href="#">Visual Studio</a>
+                  <a class="menu-item" href="#">XCode</a>
+                  <a class="menu-item" href="#">JetBrains</a>
+                  <a class="menu-item" href="#">Eclipse</a>
+                  <a class="menu-item" href="#">Neovim</a>
+                  <hr class="menu-divider">
+                  <a class="menu-item" href="#">CLI</a>
+                </div>
+              </div>
               <a class="menu-item" href="#">Settings</a>
             </div>
           </div>
@@ -211,7 +211,7 @@ export const extra_css = ['navbar.css']
         <li class="nav-item">
           <button type="button" class="btn-outline theme-secondary btn-sm btn-icon position-relative" aria-label="Notifications inbox">
             <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#inbox"/></svg>
-            <span class="position-absolute top-0 start-100 translate-middle p-1 bg-primary border border-dark rounded-circle">
+            <span class="position-absolute top-0 start-100 translate-middle p-1 bg-primary border border-inverse rounded-circle">
               <span class="visually-hidden">Unread notifications</span>
             </span>
           </button>
@@ -224,7 +224,7 @@ export const extra_css = ['navbar.css']
 </span>
           </button>
           <div class="menu menu-profile menu-scrollable" data-bs-theme="dark" style="--bs-menu-min-width: 18rem;">
-            <div class="menu-profile-header d-flex flew-row flex-fill w-100 justify-items-center">
+            <div class="menu-profile-header d-flex flex-row flex-fill w-100 justify-items-center">
               <span class="avatar avatar-sm me-3 m-2">
   <img class="avatar-img" src="https://github.com/coliff.png" alt="coliff" width="32" height="32" />
 </span>
@@ -314,10 +314,10 @@ export const extra_css = ['navbar.css']
         </li>
       </ul>
 
-      <dialog class="drawer drawer-start text-bg-dark" tabindex="-1" id="navbarsExample01" aria-labelledby="navbarsExample01Label">
+      <dialog class="drawer drawer-start" tabindex="-1" id="navbarsExample01" aria-labelledby="navbarsExample01Label">
         <div class="drawer-header">
           <h5 class="drawer-title" id="navbarsExample01Label">Menu</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="drawer"><span class="visually-hidden">Close</span></button>
+          <button type="button" class="btn-close" data-bs-dismiss="drawer"><span class="visually-hidden">Close</span></button>
         </div>
         <div class="drawer-body">
           <ul class="navbar-nav me-auto mb-2">
