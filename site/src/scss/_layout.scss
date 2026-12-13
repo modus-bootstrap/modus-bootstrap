@@ -68,4 +68,12 @@
     min-width: 1px; // Fix width when bd-content contains a `<pre>` https://github.com/twbs/bootstrap/issues/25410
     max-width: 100%;
   }
+
+  .bd-section-link {
+    background-color: var(--bs-bg-1);
+
+    &:hover {
+      background-color: var(--bs-bg-2);
+    }
+  }
 }

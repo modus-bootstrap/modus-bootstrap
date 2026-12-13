@@ -159,7 +159,7 @@ if (currentPageIndex < allPages.length - 1) {
             <div class="grid grid-cols-1 lg:grid-cols-3 mb-5">
               {frontmatter.sections.map((section) => (
                 <a
-                  class="d-block text-decoration-none bg-1 hover-bg-2 rounded-3 p-3"
+                  class="bd-section-link d-block text-decoration-none rounded-3 p-3"
                   href={getDocsPath(`${parentDirectory ? parentDirectory + '/' : ''}${getSlug(section.title)}/`)}
                 >
                   <strong class="d-block mb-0">{section.title}</strong>
@@ -179,7 +179,7 @@ if (currentPageIndex < allPages.length - 1) {
         <slot />
 
         <nav class="bd-links-nav py-9 mt-9 border-top">
-          <div class="d-flex flex-column md:flex-row justify-content-stretch gap-3 md:gap-5 lh-1">
+          <div class="d-flex flex-column md:flex-row gap-3 md:gap-5 lh-1">
             {
               prevPage && (
                 <a
