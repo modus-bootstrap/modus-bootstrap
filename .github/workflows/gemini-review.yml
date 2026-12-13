@@ -1,4 +1,4 @@
-name: Gemini Review
+name: PR Review (Gemini)
 
 on:
   pull_request:
