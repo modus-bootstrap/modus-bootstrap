@@ -81,7 +81,16 @@ const activeSection = !layout ? 'Home' : title === 'Examples' ? 'Examples' : 'Do
         <SearchTrigger placeholder="Search docs…" />
       </li>
 
-      <LinkItem class="px-1 d-none lg:d-flex" href={getConfig().github_org} target="_blank" rel="noopener">
+      <LinkItem
+        class="px-1 d-none lg:d-flex"
+        href={getConfig().github_org}
+        target="_blank"
+        rel="noopener"
+        aria-label="GitHub"
+        data-bs-toggle="tooltip"
+        data-bs-placement="bottom"
+        data-bs-title="GitHub"
+      >
         <GitHubIcon class="navbar-nav-svg" height={16} width={16} />
       </LinkItem>
 

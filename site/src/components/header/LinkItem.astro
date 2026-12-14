@@ -1,11 +1,13 @@
 ---
 interface Props {
   active?: boolean
+  'aria-label'?: string
   class?: string
   href: string
   rel?: HTMLAnchorElement['rel']
   target?: HTMLAnchorElement['target']
   track?: boolean
+  [key: `data-${string}`]: string
 }
 
 const { active, class: className, track, ...props } = Astro.props
