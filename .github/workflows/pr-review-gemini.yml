@@ -3,6 +3,17 @@ name: PR Review (Gemini)
 on:
   pull_request:
     types: [opened, reopened, ready_for_review]
+    paths-ignore:
+      - "package-lock.json"
+      - "**/*.avif"
+      - "**/*.gif"
+      - "**/*.ico"
+      - "**/*.jpeg"
+      - "**/*.jpg"
+      - "**/*.png"
+      - "**/*.webp"
+      - "**/*.woff"
+      - "**/*.woff2"
   issue_comment:
     types: [created]
 
@@ -67,7 +78,7 @@ jobs:
                     "--rm",
                     "-e",
                     "GITHUB_PERSONAL_ACCESS_TOKEN",
-                    "ghcr.io/github/github-mcp-server:v0.27.0"
+                    "ghcr.io/github/github-mcp-server:v2.4.1"
                   ],
                   "includeTools": [
                     "add_comment_to_pending_review",
