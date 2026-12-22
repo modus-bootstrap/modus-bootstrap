@@ -49,16 +49,19 @@ tooltip.show()
 
 Each plugin module also exports its configuration object type (for example `TooltipConfig`) if you need to type your own wrappers.
 
-## Usage with JavaScript frameworks
+## Usage with Angular
 
-While the Modus Bootstrap CSS can be used with any framework, **the Bootstrap JavaScript is not fully compatible with JavaScript frameworks like React, Vue, and Angular** which assume full knowledge of the DOM. Both Bootstrap and the framework may attempt to mutate the same DOM element, resulting in bugs like menus that are stuck in the "open" position.
+For Angular projects, use [bootstrap-ng](https://bootstrap-ng.com/) **instead of** the Bootstrap JavaScript. It provides native Angular components for Bootstrap 6, built with signals, standalone imports, and zoneless change detection. The components render the same markup as Bootstrap, so the Modus Bootstrap CSS and theming work as documented.
 
-A better alternative for those using this type of frameworks is to use a framework-specific package **instead of** the Bootstrap JavaScript. Here are some of the most popular options:
+```sh
+npm i modus-bootstrap bootstrap-ng bootstrap@next @floating-ui/dom
+```
 
-- React: [React Bootstrap](https://react-bootstrap.github.io/)
-- Vue: [BootstrapVue](https://bootstrap-vue.org/) (Bootstrap 4)
-- Vue 3: [BootstrapVueNext](https://bootstrap-vue-next.github.io/bootstrap-vue-next/) (Bootstrap 5)
-- Angular: [ng-bootstrap](https://ng-bootstrap.github.io/) or [ngx-bootstrap](https://valor-software.com/ngx-bootstrap)
+See the [bootstrap-ng documentation](https://bootstrap-ng.com/getting-started/) to get started.
+
+### VS Code extension
+
+The [bootstrap-ng VS Code extension](https://marketplace.visualstudio.com/items?itemName=coliff.bootstrap-ng) adds autocomplete, hovers, snippets, and diagnostics for bootstrap-ng directives and Bootstrap 6 classes in Angular templates. It's also available on [Open VSX](https://open-vsx.org/extension/coliff/bootstrap-ng) for VSCodium and other compatible editors.
 
 ## Using Bootstrap as a module
 
