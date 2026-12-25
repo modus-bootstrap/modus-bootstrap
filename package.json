@@ -129,7 +129,7 @@
     "rehype-autolink-headings": "^7.1.0",
     "remark": "^15.0.1",
     "remark-html": "^16.0.1",
-    "sass": "^1.109.0",
+    "sass": "^2.3.0",
     "sass-true": "^10.1.0",
     "sharp": "^0.35.6",
     "shelljs": "^0.10.0",
@@ -150,7 +150,8 @@
     ".browserslistrc"
   ],
   "overrides": {
-    "re2js": "^2.8.7"
+    "re2js": "^2.8.7",
+    "sass": "$sass"
   },
   "volta": {
     "node": "24.21.0"
